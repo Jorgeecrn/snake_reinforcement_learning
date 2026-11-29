@@ -8,7 +8,7 @@ or dies (-10), and it learns by trial and error.
 
 - [x] **Phase 1 — Environment:** the game rules, with no graphics
 - [x] **Phase 2 — Visualization:** draw the game with `pygame`
-- [ ] **Phase 3 — State:** the 11 values the agent "sees" before each move
+- [x] **Phase 3 — State:** the 11 values the agent "sees" before each move
 - [ ] **Phase 4 — Agent:** the model that learns from the rewards
 - [ ] **Phase 5 — Training:** watch it improve and plot the score per game
 
@@ -90,3 +90,31 @@ seconds without it. Keeping them apart lets us turn the drawing on only when we 
 
 Each cell is 20 × 20 pixels, so cell `(x, y)` is drawn at pixel `(x * 20, y * 20)`
 and the 20 × 20 board becomes a 400 × 400 window.
+
+---
+
+## Phase 3 — State
+
+Before each move, the agent does not see the board. It only gets **11 yes/no answers**
+from `get_state()`, as a list of 0s and 1s:
+
+| # | Group     | Question                                  |
+|---|-----------|-------------------------------------------|
+| 0–2  | Danger    | Would I crash if I go straight / right / left? |
+| 3–6  | Direction | Am I facing left / right / up / down? (only one is 1) |
+| 7–10 | Food      | Is the food to my left / right / up / down? |
+
+Example: `[0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1]` means "no danger around me, I am facing
+right, and the food is to the left and below".
+
+**Why not give it the whole board?** 400 cells would make almost every situation
+unique, and the agent would need millions of games to learn. With 11 yes/no values
+there are only 2¹¹ = 2,048 possible situations, so it quickly recognises "I've been here
+before" and **generalises** what it learned.
+
+**Why include the direction?** Actions are relative: if the food is up, the agent must
+turn *left* when facing right, but turn *right* when facing left.
+
+**Why 0 and 1?** Any ML model only does maths with its inputs, and keeping them all
+on the same scale means no input weighs more just because its numbers are bigger.
+The direction uses **one-hot encoding**: four values with exactly one set to 1.

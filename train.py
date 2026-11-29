@@ -13,12 +13,13 @@ from snake_game import SnakeGame
 from agent import QAgent
 from view import draw, CELL
 
-GAMES = 10000
+GAMES = 1000
 SHOW_EVERY = 100   # draw 1 game out of every 100
 FPS = 30           # speed of the games we watch
 
 game = SnakeGame()
 agent = QAgent()
+agent.load()   # continue from what it learned last time
 scores = []
 best = 0
 
@@ -57,6 +58,8 @@ for episode in range(GAMES):
         print(f"Games {episode + 1}: average score {average:.1f}, best {best}")
 
 pygame.quit()
+agent.save()
+print("Model saved in model.pkl")
 
 # Chart: score of each game + the average of the last 50 games
 averages = []

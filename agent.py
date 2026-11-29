@@ -5,6 +5,8 @@ The agent keeps a "notebook" (the Q-table): for every state it has seen,
 3 scores, one per action, that say how good that action is in that state.
 """
 
+import os
+import pickle
 import random
 
 

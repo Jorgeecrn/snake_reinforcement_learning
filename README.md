@@ -9,7 +9,7 @@ or dies (-10), and it learns by trial and error.
 - [x] **Phase 1 — Environment:** the game rules, with no graphics
 - [x] **Phase 2 — Visualization:** draw the game with `pygame`
 - [x] **Phase 3 — State:** the 11 values the agent "sees" before each move
-- [ ] **Phase 4 — Agent:** the model that learns from the rewards
+- [x] **Phase 4 — Agent:** the model that learns from the rewards
 - [ ] **Phase 5 — Training:** watch it improve and plot the score per game
 
 ---
@@ -118,3 +118,52 @@ turn *left* when facing right, but turn *right* when facing left.
 **Why 0 and 1?** Any ML model only does maths with its inputs, and keeping them all
 on the same scale means no input weighs more just because its numbers are bigger.
 The direction uses **one-hot encoding**: four values with exactly one set to 1.
+
+---
+
+## Phase 4 — Agent (Q-learning)
+
+`agent.py` is a **Q-learning** agent. It keeps a "notebook" (the **Q-table**): for each
+of the 2,048 possible states, 3 scores (one per action) that estimate how many points
+that action will lead to.
+
+On every step the agent:
+1. looks up the current state in the Q-table,
+2. chooses an action,
+3. gets the reward and **corrects the score** of the action it just took.
+
+### Exploration vs. exploitation
+
+At first all scores are 0, so the agent knows nothing. If it always picked the best
+score, it would stick with the first thing that worked a little. So with probability
+`epsilon` it plays a **random** move instead. `epsilon` starts at 1 (always random) and
+shrinks after every game (`× 0.99`), so the agent explores a lot at the beginning and
+uses what it has learned more and more.
+
+### The update rule
+
+```python
+target = reward + discount * max(scores_of_next_state)
+score += learning_rate * (target - score)
+```
+
+"What this action was worth = what I got now + part of how good the situation I ended up
+in is." This is how the +10 for eating flows **backwards** to the turns that led to the food.
+
+| Hyperparameter  | Value | Meaning |
+|-----------------|-------|---------|
+| `learning_rate` | 0.1   | How much each new experience changes a score. Too high: one lucky game overwrites everything. Too low: it learns very slowly. |
+| `discount`      | 0.9   | How much the future matters. Food 1 step away is worth 9, 2 steps away 8.1... so it prefers short paths. With 0, it never plans ahead. |
+
+### Results
+
+```bash
+python3 train.py
+```
+
+1,000 training games take **less than a second** (no graphics):
+
+| Agent              | Average score | Best score |
+|--------------------|---------------|------------|
+| Random             | ~0            | 1          |
+| Q-learning         | ~20           | 72         |

@@ -62,12 +62,11 @@ class SnakeGame:
     def _turn(self, action):
         """Updates self.direction according to the relative action."""
         i = CLOCKWISE.index(self.direction)
-        # TODO 3: use CLOCKWISE and the index i to change the direction:
-        #   STRAIGHT   -> same direction
-        #   TURN_RIGHT -> next one clockwise
-        #   TURN_LEFT  -> previous one clockwise
-        #   Hint: the % (modulo) operator keeps you inside the list
-        pass
+        if action == TURN_RIGHT:
+            self.direction = CLOCKWISE[(i + 1) % 4]   # next clockwise
+        elif action == TURN_LEFT:
+            self.direction = CLOCKWISE[(i - 1) % 4]   # previous clockwise
+        # STRAIGHT: keep the same direction
 
     def step(self, action):
         """Advances one step. Returns (reward, done, score)."""

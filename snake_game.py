@@ -27,7 +27,7 @@ STRAIGHT, TURN_RIGHT, TURN_LEFT = 0, 1, 2
 
 class SnakeGame:
     def __init__(self, width=20, height=20):
-        self.width = width   # in cells
+        self.width = width   
         self.height = height
         self.reset()
 
@@ -53,12 +53,11 @@ class SnakeGame:
                 return
 
     def is_collision(self, point):
-        """Would the snake crash if its head were at `point`?"""
+        """Would the snake crash if its head were at `(x,y) point`?"""
         x, y = point
-        # TODO 2: return True if `point` is outside the board
-        #         or if it matches any part of the snake's body.
-        #         Hint: the body is self.snake[1:]
-        pass
+        outside = x < 0 or x >= self.width or y < 0 or y >= self.height
+        hits_body = point in self.snake[1:]
+        return outside or hits_body
 
     def _turn(self, action):
         """Updates self.direction according to the relative action."""

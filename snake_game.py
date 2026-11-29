@@ -82,7 +82,7 @@ class SnakeGame:
         dx, dy = CLOCKWISE[(i - 1) % 4]
         left = (hx + dx, hy + dy)
 
-        state = [
+        state = [       #Input list that agent will look at to decide what to do next
             # Danger: would it crash there?
             self.is_collision(front),
             self.is_collision(right),

@@ -66,7 +66,7 @@ class SnakeGame:
             self.direction = CLOCKWISE[(i + 1) % 4]   # next clockwise
         elif action == TURN_LEFT:
             self.direction = CLOCKWISE[(i - 1) % 4]   # previous clockwise
-        # STRAIGHT: keep the same direction
+        # STRAIGHT: keeps the same direction
 
     def step(self, action):
         """Advances one step. Returns (reward, done, score)."""

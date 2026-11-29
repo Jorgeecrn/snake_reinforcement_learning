@@ -111,6 +111,6 @@ if __name__ == "__main__":
             reward, done, score = game.step(action)
             steps += 1
             if steps > 10_000:
-                print("⚠️  The game never ends: check TODO 4")
+                print("⚠️  The game never ends")
                 break
         print(f"Game {episode + 1}: {steps} steps, {score} points")

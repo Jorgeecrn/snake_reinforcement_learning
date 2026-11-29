@@ -68,6 +68,40 @@ class SnakeGame:
             self.direction = CLOCKWISE[(i - 1) % 4]   # previous clockwise
         # STRAIGHT: keeps the same direction
 
+    def get_state(self):
+        """The 11 values (0 or 1) the agent sees before each move."""
+        hx, hy = self.snake[0]
+        fx, fy = self.food
+        i = CLOCKWISE.index(self.direction)
+
+        # The cell in front of the head, to its right and to its left
+        dx, dy = CLOCKWISE[i]
+        front = (hx + dx, hy + dy)
+        dx, dy = CLOCKWISE[(i + 1) % 4]
+        right = (hx + dx, hy + dy)
+        dx, dy = CLOCKWISE[(i - 1) % 4]
+        left = (hx + dx, hy + dy)
+
+        state = [
+            # Danger: would it crash there?
+            self.is_collision(front),
+            self.is_collision(right),
+            self.is_collision(left),
+
+            # Direction it is facing now (only one is True)
+            self.direction == LEFT,
+            self.direction == RIGHT,
+            self.direction == UP,
+            self.direction == DOWN,
+
+            # Where the food is, compared to the head
+            fx < hx,   # food is to the left
+            fx > hx,   # food is to the right
+            fy < hy,   # food is up
+            fy > hy,   # food is down
+        ]
+        return [int(value) for value in state]   # True/False -> 1/0
+
     def step(self, action):
         """Advances one step. Returns (reward, done, score)."""
         self.steps_without_food += 1

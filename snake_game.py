@@ -45,10 +45,12 @@ class SnakeGame:
 
     def _colocar_comida(self):
         """Pone la comida en una casilla libre al azar."""
-        # TODO 1: elige (x, y) al azar dentro del tablero que NO esté
-        #         ocupada por la serpiente, y guárdala en self.comida
-        #         Pista: random.randrange(n) da un entero entre 0 y n-1
-        pass
+        while True:
+            x = random.randrange(self.ancho)   
+            y = random.randrange(self.alto)    
+            if (x, y) not in self.serpiente:   # ¿casilla libre?
+                self.comida = (x, y)
+                return
 
     def hay_colision(self, punto):
         """¿Chocaría la serpiente si su cabeza estuviera en `punto`?"""

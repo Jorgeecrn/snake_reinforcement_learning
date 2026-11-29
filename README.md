@@ -167,3 +167,36 @@ python3 train.py
 |--------------------|---------------|------------|
 | Random             | ~0            | 1          |
 | Q-learning         | ~20           | 72         |
+
+### Hyperparameter experiment
+
+The agent is created with two hyperparameters:
+
+```python
+def __init__(self, learning_rate=0.1, discount=0.9):
+```
+
+To check that these values make sense, `compare.py` trains one agent per value and plots
+how fast each one learns:
+
+```bash
+python3 compare.py
+```
+
+![Hyperparameter comparison](hyperparameters.png)
+
+| Setting | Average score (last 100 games) |
+|---------|--------------------------------|
+| `discount = 0.0`  | ~14 |
+| `discount = 0.5`  | ~18 |
+| **`discount = 0.9`**  | **~22** |
+| `learning_rate = 0.01` | ~20 |
+| **`learning_rate = 0.1`**  | **~24** |
+| `learning_rate = 0.5`  | ~14 |
+
+- **Discount:** the more the agent values the future, the better it plays. With 0 it only
+  reacts to the food right in front of it and takes much longer to learn.
+- **Learning rate:** 0.01 learns steadily but slowly, 0.5 is unstable (one lucky or unlucky
+  game changes the scores too much), and 0.1 is the best balance.
+
+Each line is a single training run, so the exact numbers change a bit every time.

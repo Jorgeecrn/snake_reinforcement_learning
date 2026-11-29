@@ -103,7 +103,7 @@ class SnakeGame:
 # ----------------------------------------------------------------------
 if __name__ == "__main__":
     game = SnakeGame()
-    for episode in range(5):
+    for episode in range(20):
         game.reset()
         done, steps = False, 0
         while not done:

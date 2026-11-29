@@ -7,7 +7,7 @@ or dies (-10), and it learns by trial and error.
 ## Roadmap
 
 - [x] **Phase 1 — Environment:** the game rules, with no graphics
-- [ ] **Phase 2 — Visualization:** draw the game with `pygame`
+- [x] **Phase 2 — Visualization:** draw the game with `pygame`
 - [ ] **Phase 3 — State:** the 11 values the agent "sees" before each move
 - [ ] **Phase 4 — Agent:** the model that learns from the rewards
 - [ ] **Phase 5 — Training:** watch it improve and plot the score per game
@@ -72,3 +72,21 @@ Game 1: 44 steps, 0 points
 Game 2: 162 steps, 0 points
 ...
 ```
+
+---
+
+## Phase 2 — Visualization
+
+`view.py` draws the game with `pygame`, so you can watch the snake play.
+
+```bash
+python3 view.py
+```
+
+The drawing lives in a **separate file** on purpose: the environment (`snake_game.py`)
+has no graphics at all. Drawing at 10 frames per second is great for watching, but
+training needs hundreds of thousands of steps: that would take hours on screen and only
+seconds without it. Keeping them apart lets us turn the drawing on only when we want to look.
+
+Each cell is 20 × 20 pixels, so cell `(x, y)` is drawn at pixel `(x * 20, y * 20)`
+and the 20 × 20 board becomes a 400 × 400 window.

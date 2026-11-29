@@ -78,19 +78,24 @@ class SnakeGame:
         dx, dy = self.direction
         new_head = (hx + dx, hy + dy)
 
-        # TODO 4: complete the rules and the rewards:
-        #   a) If there is a collision, or it has gone too many steps without eating
-        #      (for example, more than 100 * len(self.snake)),
-        #      the game ends: return (-10, True, self.score)
-        #   b) Insert the new head at the beginning of self.snake
-        #   c) If the head is on the food: add 1 point, reward +10,
-        #      reset steps_without_food and place new food (the snake grows)
-        #   d) Otherwise: reward 0 and remove the tail (self.snake.pop())
-        #
-        #   QUESTION: why do you think the steps-without-food limit is needed?
+        # a) Game over: crash, or too long without eating
+        too_hungry = self.steps_without_food > 100 * len(self.snake)
+        if self.is_collision(new_head) or too_hungry:
+            return -10, True, self.score
 
-        reward = 0
-        return reward, False, self.score
+        # b) Move forward: the new head goes at the front
+        self.snake.insert(0, new_head)
+
+        # c) Ate the food: keep the tail, so the snake grows
+        if new_head == self.food:
+            self.score += 1
+            self.steps_without_food = 0
+            self._place_food()
+            return 10, False, self.score
+
+        # d) Normal step: remove the tail, so the length stays the same
+        self.snake.pop()
+        return 0, False, self.score
 
 
 # ----------------------------------------------------------------------

@@ -10,7 +10,7 @@ or dies (-10), and it learns by trial and error.
 - [x] **Phase 2 — Visualization:** draw the game with `pygame`
 - [x] **Phase 3 — State:** the 11 values the agent "sees" before each move
 - [x] **Phase 4 — Agent:** the model that learns from the rewards
-- [ ] **Phase 5 — Training:** watch it improve and plot the score per game
+- [x] **Phase 5 — Training:** watch it improve and plot the score per game
 
 ---
 
@@ -200,3 +200,41 @@ python3 compare.py
   game changes the scores too much), and 0.1 is the best balance.
 
 Each line is a single training run, so the exact numbers change a bit every time.
+
+---
+
+## Phase 5 — Watching it learn
+
+`train.py` trains the agent for 1,000 games and:
+
+- draws **1 game out of every 100** in the pygame window, so you can watch it go from
+  clumsy (game 100) to heading straight for the food (game 1,000). Drawing every game
+  would take about 2 hours; this way it takes a couple of minutes.
+- prints every **new record** as soon as it happens.
+- saves the score of every game as a chart in `scores.png`.
+
+```bash
+python3 train.py
+```
+
+![Training progress](scores.png)
+
+The light line is the score of each game; the dark line is the average of the last 50.
+The average is the number that matters: a high best score can be luck (food that keeps
+appearing nearby), while a stable average shows the agent plays well **consistently**.
+
+The agent goes from ~0 apples to an average of ~20 in about 500 games, and then levels off.
+
+---
+
+## Limitations and next steps
+
+The average stops improving at around 20 apples. The reason is the state: the 11 inputs
+only look **one cell** around the head. The agent cannot tell that it is closing itself
+inside a loop of its own body, so long snakes end up trapped in dead ends.
+
+Possible improvements:
+- Give the agent more information about its body (for example, how much free space
+  there is in each direction).
+- Replace the Q-table with a neural network (**Deep Q-Network, DQN**), which can handle
+  larger, richer states.

@@ -270,7 +270,8 @@ what to do with it.
 | State                     | Average score | Best score | Time for 1,000 games |
 |---------------------------|---------------|------------|----------------------|
 | 11 inputs                 | ~20           | 72         | < 1 second           |
-| **14 inputs (with traps)**| **~30**       | **74**     | ~3–4 minutes         |
+| 14 inputs (with traps), 1,000 games | ~30 | 74 | ~3–4 minutes |
+| **14 inputs (with traps), ~15,000 games** | **~42** | **108** | a few hours |
 
 **Before: 11 inputs.** This agent had already been trained (its model was loaded), so it
 starts at ~20 apples, and 1,000 more games do not improve it at all. That flat line is
@@ -286,6 +287,15 @@ The 20-apple barrier is broken: **+50% average score**, and unlike before, the a
 still going up at game 1,000, so more training (the model is saved) should improve it further. The trade-off is speed: counting
 free cells on every step makes training much slower. More information gives better results,
 but costs more computation.
+
+### Training longer
+
+Because the model is saved, `train.py` can be run again and again, and each run continues
+from the last one. After **~15,000 games** the average reached **~42 apples** (best: 108),
+more than double the original 11-input agent. The last 5,000 games are completely flat,
+so this is the real ceiling of this state: more training will not help anymore.
+
+![Training with 14 inputs, after ~15,000 games](scores_14_inputs_trained.png)
 
 Note: a model saved with 11 inputs cannot be reused with 14, because the states no longer
 match. Delete `model.pkl` before training with the new state.

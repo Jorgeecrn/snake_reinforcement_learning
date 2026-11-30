@@ -13,7 +13,7 @@ from snake_game import SnakeGame
 from agent import QAgent
 from view import draw, CELL
 
-GAMES = 1000
+GAMES = 100000
 SHOW_EVERY = 100   # draw 1 game out of every 100
 FPS = 30           # speed of the games we watch
 
@@ -60,6 +60,8 @@ for episode in range(GAMES):
     if (episode + 1) % 100 == 0:
         average = sum(scores[-100:]) / 100
         print(f"Games {episode + 1}: average score {average:.1f}, best {best}")
+        agent.save()                #save progress
+    
 
 pygame.quit()
 agent.save()

@@ -11,6 +11,8 @@ or dies (-10), and it learns by trial and error.
 - [x] **Phase 3 — State:** the 11 values the agent "sees" before each move
 - [x] **Phase 4 — Agent:** the model that learns from the rewards
 - [x] **Phase 5 — Training:** watch it improve and plot the score per game
+- [x] **Phase 6 — Saving the model:** keep what it learned between runs
+- [x] **Phase 7 — Breaking the 20-apple ceiling:** a smarter state that avoids traps
 
 ---
 
@@ -227,14 +229,60 @@ The agent goes from ~0 apples to an average of ~20 in about 500 games, and then 
 
 ---
 
-## Limitations and next steps
+## Phase 6 — Saving the model
 
-The average stops improving at around 20 apples. The reason is the state: the 11 inputs
-only look **one cell** around the head. The agent cannot tell that it is closing itself
-inside a loop of its own body, so long snakes end up trapped in dead ends.
+Without saving, the agent forgot everything every time `train.py` finished. Now
+`agent.py` has `save()` and `load()`, which store **two things** in `model.pkl`:
 
-Possible improvements:
-- Give the agent more information about its body (for example, how much free space
-  there is in each direction).
+- the **Q-table** (everything it has learned), and
+- **epsilon**: if it went back to 1.0, the agent would play randomly again for the
+  first ~100 games and waste what it knows.
+
+`train.py` loads the model at the start and saves it at the end, so each run continues
+where the last one stopped. Delete `model.pkl` to start from zero.
+
+---
+
+## Phase 7 — Breaking the 20-apple ceiling
+
+### The problem
+
+With the original 11 inputs, the average score got **stuck at around 20 apples**, no matter
+how many games the agent played. The inputs only look **one cell** around the head, so the
+agent cannot tell when it is entering a "pocket" surrounded by its own body. Long snakes
+kept trapping themselves in dead ends.
+
+### The fix: 3 new inputs
+
+Before each move, the agent now also asks:
+
+> *"If I go straight / right / left, will there be enough room for my whole body?"*
+
+`free_space()` counts every free cell the snake could reach from that cell (a **flood fill**:
+like pouring water and seeing how far it spreads). If there are fewer free cells than the
+length of the snake, that direction is a trap. The state grows from 11 to **14 values**.
+
+A simpler idea would be a hand-written rule ("never move next to your body"), but that would
+forbid many good moves. In RL we give the agent **information**, not rules, and let it learn
+what to do with it.
+
+### Results
+
+| State                     | Average score | Best score | Time for 1,000 games |
+|---------------------------|---------------|------------|----------------------|
+| 11 inputs                 | ~20           | 72         | < 1 second           |
+| **14 inputs (with traps)**| **~32**       | **86**     | ~3–4 minutes         |
+
+The 20-apple barrier is broken: **+60% average score**. The trade-off is speed: counting
+free cells on every step makes training much slower. More information gives better results,
+but costs more computation.
+
+Note: a model saved with 11 inputs cannot be reused with 14, because the states no longer
+match. Delete `model.pkl` before training with the new state.
+
+---
+
+## Next steps
+
 - Replace the Q-table with a neural network (**Deep Q-Network, DQN**), which can handle
-  larger, richer states.
+  larger, richer states, for example the whole board.

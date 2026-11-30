@@ -47,6 +47,10 @@ for episode in range(GAMES):
             draw(screen, font, game)
             clock.tick(FPS)
 
+    # Keep the window alive between the games we watch
+    pygame.display.set_caption(f"Snake RL - training game {episode + 1}...")
+    pygame.event.pump()
+
     scores.append(score)
     if score > best:
         best = score

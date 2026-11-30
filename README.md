@@ -219,13 +219,12 @@ Each line is a single training run, so the exact numbers change a bit every time
 python3 train.py
 ```
 
-![Training progress](scores.png)
-
 The light line is the score of each game; the dark line is the average of the last 50.
 The average is the number that matters: a high best score can be luck (food that keeps
 appearing nearby), while a stable average shows the agent plays well **consistently**.
 
 The agent goes from ~0 apples to an average of ~20 in about 500 games, and then levels off.
+You can see both charts (before and after improving the state) in Phase 7.
 
 ---
 
@@ -272,6 +271,16 @@ what to do with it.
 |---------------------------|---------------|------------|----------------------|
 | 11 inputs                 | ~20           | 72         | < 1 second           |
 | **14 inputs (with traps)**| **~32**       | **86**     | ~3–4 minutes         |
+
+**Before: 11 inputs.** This agent had already been trained (its model was loaded), so it
+starts at ~20 apples, and 1,000 more games do not improve it at all. That flat line is
+the ceiling:
+
+![Training with 11 inputs: stuck at ~20](scores_11_inputs.png)
+
+**After: 14 inputs**, trained from zero:
+
+![Training with 14 inputs](scores.png)
 
 The 20-apple barrier is broken: **+60% average score**. The trade-off is speed: counting
 free cells on every step makes training much slower. More information gives better results,

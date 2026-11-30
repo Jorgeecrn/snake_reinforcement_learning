@@ -68,8 +68,26 @@ class SnakeGame:
             self.direction = CLOCKWISE[(i - 1) % 4]   # previous clockwise
         # STRAIGHT: keeps the same direction
 
+    def free_space(self, start):
+        """Counts the free cells the snake could reach from `start` (0 if it would crash)."""
+        if self.is_collision(start):
+            return 0
+        body = set(self.snake)
+        seen = {start}
+        to_visit = [start]
+        while to_visit:
+            x, y = to_visit.pop()
+            for dx, dy in CLOCKWISE:
+                cell = (x + dx, y + dy)
+                cx, cy = cell
+                inside = 0 <= cx < self.width and 0 <= cy < self.height
+                if inside and cell not in body and cell not in seen:
+                    seen.add(cell)
+                    to_visit.append(cell)
+        return len(seen)
+
     def get_state(self):
-        """The 11 values (0 or 1) the agent sees before each move."""
+        """The 14 values (0 or 1) the agent sees before each move."""
         hx, hy = self.snake[0]
         fx, fy = self.food
         i = CLOCKWISE.index(self.direction)
@@ -87,6 +105,11 @@ class SnakeGame:
             self.is_collision(front),
             self.is_collision(right),
             self.is_collision(left),
+
+            # Trap: would it end up in a space smaller than its own body?
+            self.free_space(front) < len(self.snake),
+            self.free_space(right) < len(self.snake),
+            self.free_space(left) < len(self.snake),
 
             # Direction it is facing now (only one is True)
             self.direction == LEFT,

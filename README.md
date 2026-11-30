@@ -270,7 +270,7 @@ what to do with it.
 | State                     | Average score | Best score | Time for 1,000 games |
 |---------------------------|---------------|------------|----------------------|
 | 11 inputs                 | ~20           | 72         | < 1 second           |
-| **14 inputs (with traps)**| **~32**       | **86**     | ~3–4 minutes         |
+| **14 inputs (with traps)**| **~30**       | **74**     | ~3–4 minutes         |
 
 **Before: 11 inputs.** This agent had already been trained (its model was loaded), so it
 starts at ~20 apples, and 1,000 more games do not improve it at all. That flat line is
@@ -280,9 +280,10 @@ the ceiling:
 
 **After: 14 inputs**, trained from zero:
 
-![Training with 14 inputs](scores.png)
+![Training with 14 inputs](scores_14_inputs_from_zero.png)
 
-The 20-apple barrier is broken: **+60% average score**. The trade-off is speed: counting
+The 20-apple barrier is broken: **+50% average score**, and unlike before, the average is
+still going up at game 1,000, so more training (the model is saved) should improve it further. The trade-off is speed: counting
 free cells on every step makes training much slower. More information gives better results,
 but costs more computation.
 

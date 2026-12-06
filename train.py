@@ -13,7 +13,7 @@ from snake_game import SnakeGame
 from agent import QAgent
 from view import draw, CELL
 
-GAMES = 5000
+GAMES = 1000
 SHOW_EVERY = 100   # draw 1 game out of every 100
 FPS = 30           # speed of the games we watch
 

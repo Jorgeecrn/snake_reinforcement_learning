@@ -4,6 +4,11 @@ An agent that learns to play Snake from scratch using **Reinforcement Learning**
 Nobody tells it the rules or the strategy: it only gets a reward when it eats (+10)
 or dies (-10), and it learns by trial and error.
 
+<p align="center">
+  <img src="snake.gif" alt="The trained DQN agent playing Snake" width="400">
+</p>
+<p align="center"><i>The trained DQN agent (no random moves), best of 10 games: 90 apples.</i></p>
+
 ## Roadmap
 
 - [x] **Phase 1 — Environment:** the game rules, with no graphics
@@ -352,10 +357,20 @@ teaches the network something about *similar* situations too, not just the exact
   <img src="scores_dqn_1000.png" alt="DQN, first 1,000 games" width="49%">
 </p>
 
+### Recording a GIF
+
+`record_gif.py` plays 10 games with the trained DQN and no random moves (`epsilon = 0`),
+picks the best one, and replays it to save `snake.gif`. To replay *exactly* the same game it
+uses a **random seed**: with the same seed the food appears in the same places, and with no
+random moves the agent makes the same decisions, so the game is reproducible.
+
+```bash
+python3 record_gif.py
+```
+
 ---
 
 ## Next steps
 
 - Give the network a richer state (for example, the whole board), where a neural network can
   handle far more inputs than a table ever could.
-- Record a GIF of the trained agent playing for this README.

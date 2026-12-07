@@ -13,8 +13,8 @@ from snake_game import SnakeGame
 from dqn_agent import DQNAgent
 from view import draw, CELL
 
-GAMES = 1000
-SHOW_EVERY = 100   # draw 1 game out of every 100
+GAMES = 10000
+SHOW_EVERY = 1000   # draw 1 game out of every 1000
 FPS = 30           # speed of the games we watch
 
 game = SnakeGame()

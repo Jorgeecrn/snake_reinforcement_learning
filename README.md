@@ -346,7 +346,8 @@ python3 train_dqn.py
 | **DQN**           | **~40**       | **~500**                  |
 
 Both agents end up at about the same level, because the limit is the information in the
-state, not the model. The difference is **how fast** they get there: the DQN reaches ~40 apples
+state, not the model. To confirm it, the DQN was trained for **10,000 more games**: the
+average stayed at ~40. A better model cannot use information it does not have. The difference is **how fast** they get there: the DQN reaches ~40 apples
 in about **500 games**, while the Q-table needed thousands. Thanks to generalisation, every game
 teaches the network something about *similar* situations too, not just the exact ones it lived.
 

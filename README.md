@@ -13,6 +13,7 @@ or dies (-10), and it learns by trial and error.
 - [x] **Phase 5 — Training:** watch it improve and plot the score per game
 - [x] **Phase 6 — Saving the model:** keep what it learned between runs
 - [x] **Phase 7 — Breaking the 20-apple ceiling:** a smarter state that avoids traps
+- [x] **Phase 8 — Deep Q-Network (DQN):** replace the Q-table with a neural network
 
 ---
 
@@ -302,7 +303,59 @@ match. Delete `model.pkl` before training with the new state.
 
 ---
 
+## Phase 8 — Deep Q-Network (DQN)
+
+`dqn_agent.py` keeps the same idea as Q-learning (same state, same actions, same update
+rule, same epsilon), but replaces the **Q-table** with a **neural network** built with
+PyTorch that *calculates* the 3 scores from the 14 inputs:
+
+```
+14 inputs  →  256 neurons (ReLU)  →  3 scores (straight, right, left)
+```
+
+### What changes
+
+| | Q-learning | DQN |
+|---|---|---|
+| Where the knowledge lives | A table: one row per state | The weights of a neural network |
+| A state it has never seen | Scores `[0, 0, 0]`: no idea | Similar to the states it knows: it **generalises** |
+| How it learns | Corrects one cell of the table | Adjusts all the weights with **backpropagation** |
+| What it learns from | The last step only | A random batch of 64 past steps (**replay memory**) |
+| Saved model | `model.pkl` | `model.pth` |
+
+**Replay memory:** the agent stores its last 100,000 experiences
+`(state, action, reward, next_state, done)` and, on every step, trains on 64 of them picked
+at random. Learning only from consecutive steps of the same game would make it forget what
+it learned before. When the memory is full, the oldest experiences (from when it played
+randomly) are dropped.
+
+```bash
+python3 train_dqn.py
+```
+
+### Results
+
+| Agent (14 inputs) | Average score | Games needed to reach ~40 |
+|-------------------|---------------|---------------------------|
+| Q-learning        | ~42           | ~15,000                   |
+| **DQN**           | **~40**       | **~500**                  |
+
+Both agents end up at about the same level, because the limit is the information in the
+state, not the model. The difference is **how fast** they get there: the DQN reaches ~40 apples
+in about **500 games**, while the Q-table needed thousands. Thanks to generalisation, every game
+teaches the network something about *similar* situations too, not just the exact ones it lived.
+
+**First 1,000 games, both from zero:** Q-learning (left) vs. DQN (right).
+
+<p>
+  <img src="scores_14_inputs_from_zero.png" alt="Q-learning, first 1,000 games" width="49%">
+  <img src="scores_dqn_1000.png" alt="DQN, first 1,000 games" width="49%">
+</p>
+
+---
+
 ## Next steps
 
-- Replace the Q-table with a neural network (**Deep Q-Network, DQN**), which can handle
-  larger, richer states, for example the whole board.
+- Give the network a richer state (for example, the whole board), where a neural network can
+  handle far more inputs than a table ever could.
+- Record a GIF of the trained agent playing for this README.

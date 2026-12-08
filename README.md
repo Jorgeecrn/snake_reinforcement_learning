@@ -371,7 +371,3 @@ python3 record_gif.py
 
 ---
 
-## Next steps
-
-- Give the network a richer state (for example, the whole board), where a neural network can
-  handle far more inputs than a table ever could.
